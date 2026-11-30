@@ -28,7 +28,7 @@ _configsflags = [
     '-DENABLE_ZLIB=ON',
 ]
 
-configopts =  ' '.join(_configsflags)
+configopts = ' '.join(_configsflags)
 
 sanity_check_paths = {
     'files': ['bin/mlpack_pca', 'include/%(name)s.hpp'],

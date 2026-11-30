@@ -9,7 +9,6 @@ written in C++ and built on the Armadillo linear algebra library, the ensmallen
 numerical optimization library, and the cereal serialization library."""
 
 toolchain = {'name': 'intel', 'version': '2025b'}
-#toolchainopts = {'extra_cflags': '-Wno-error=int-conversion'}
 
 source_urls = ['https://github.com/%(name)s/%(name)s/archive/refs/tags/']
 sources = [VERSION_TAR_GZ]
@@ -18,9 +17,9 @@ builddependencies = [
     ('CMake', '3.31.8'),
 ]
 dependencies = [
+    ('zlib', '1.3.1'),
     ('ensmallen', '3.11.2'),
     ('Cereal', '1.3.2'),
-    ('zlib', '1.3.1'),
 ]
 
 _configsflags = [
@@ -29,7 +28,7 @@ _configsflags = [
     '-DENABLE_ZLIB=ON',
 ]
 
-configopts =  ' '.join(_configsflags)
+configopts = ' '.join(_configsflags)
 
 sanity_check_paths = {
     'files': ['bin/mlpack_pca', 'include/%(name)s.hpp'],
