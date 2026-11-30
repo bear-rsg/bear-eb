@@ -1,0 +1,97 @@
+# This easyconfig was created by the BEAR Software team at the University of Birmingham.
+easyblock = 'PythonBundle'
+
+name = 'scxpand'
+version = '0.4.6'
+
+homepage = "https://scxpand.readthedocs.io/en/latest/index.html"
+description = """
+scXpand is a framework for predicting T-cell clonal expansion from single-cell
+RNA sequencing data without paired TCR sequencing.
+It provides multiple methods for training and inference
+"""
+
+toolchain = {'name': 'foss', 'version': '2025b'}
+
+dependencies = [
+    ('Python', '3.13.5'),
+    ('SciPy-bundle', '2025.07'),
+    ('Cython', '3.2.4'),
+    ('scikit-build-core', '0.11.5'),
+    ('matplotlib', '3.10.5'),
+    ('Seaborn', '0.13.2'),
+    ('PyTorch', '2.9.1'),
+    ('plotly.py', '6.5.0'),
+    ('Optuna', '4.6.0'),
+    ('igraph', '1.0.0'),
+    ('python-igraph', '1.0.0'),
+    ('hatchling', '1.27.0'),
+    ('LightGBM', '4.7.0'),
+    ('scrublet', '0.2.3'),
+    ('SHAP', '0.51.0'),
+    ('anndata', '0.12.16'),
+    ('scanpy', '1.12.1'),
+    ('Levenshtein', '0.27.3'),
+    ('pydantic', '2.11.9'),
+    ('tensorboard', '2.20.0'),
+]
+
+exts_list = [
+    ('bbknn', '1.6.0', {
+        'checksums': ['1c01a9d6df2fc52a527de8a403617897a4b672724863299a7026f2132f1b041b'],
+    }),
+    ('termcolor', '3.3.0', {
+        'checksums': ['348871ca648ec6a9a983a13ab626c0acce02f515b9e1983332b17af7979521c5'],
+    }),
+    ('fire', '0.7.1', {
+        'checksums': ['3b208f05c736de98fb343310d090dcc4d8c78b2a89ea4f32b837c586270a9cbf'],
+    }),
+    ('adjusttext', '1.4.0', {
+        'modulename': 'adjustText',
+        'checksums': ['1f73860ced8cccce3f85ee6989ca133c2579b67a7453f63dbeb38f39bf123154'],
+    }),
+    ('yamlordereddictloader', '0.4.2', {
+        'checksums': ['36af2f6210fcff5da4fc4c12e1d815f973dceb41044e795e1f06115d634bca13'],
+    }),
+    ('airr', '1.6.1', {
+        'checksums': ['f701fde0440d5848e01374ce9026f6c6cf85cbbb412a148f95ffc53c9d1bdddb'],
+    }),
+    ('awkward_cpp', '49', {
+        'checksums': ['cb84e0f484453a580682731ae3058e6f3aac066558ddf015e67fd9515717e1de'],
+    }),
+    ('awkward', '2.8.8', {
+        'checksums': ['417f7580be397e989c0fee51b7fc6f97fb6844219525d9f1f39f3ccbab045b96'],
+    }),
+    ('logomaker', '0.8.7', {
+        'checksums': ['63783ce6e24449d6f1f01ce29c4ae1b91f6e54bc198e5da40ad18fcd0efc3302'],
+    }),
+    ('python_dotenv', '1.2.4', {
+        'modulename': 'dotenv',
+        'checksums': ['f0d53e69935a851c0dcc78f3ab7aaccd8cabef0b92382b576b824212902873c0'],
+    }),
+    ('pydantic_settings', '2.16.3', {
+        'checksums': ['10e36f616623ebb586c05ca3d3cd22927146869db413d4f14c20c514442a1337'],
+    }),
+    ('scverse-misc', '0.1.9', {
+        'modulename': 'scverse_misc',
+        'checksums': ['ee4432204ac8995ac6ce2dcf091f5a21eb5fb344a40abbb354c7407e7e8c0d1b'],
+    }),
+    ('mudata', '0.4.1', {
+        'checksums': ['41dba7f83b7caf66e070292c4a7429aecdc841c6e7931558175d6c2528ce7f3c'],
+    }),
+    ('squarify', '0.4.5', {
+        'checksums': ['733c9ef74cee369a83d61a050aea0812f182f0216d9b2bde76691c87443f6883'],
+    }),
+    ('scirpy', '0.26.1', {
+        'preinstallopts': 'sed -i "s|python-levenshtein|Levenshtein|" pyproject.toml && ',
+        'checksums': ['e4685f010030e32f1e72bbc3a4d5e500789ecdbdb17505afcb2a2baf3579e879'],
+    }),
+    ('structlog', '26.1.0', {
+        'checksums': ['f63a716cbd1b1291cf7661de7794b455acfa4c43c5bcf1630e6ad5ddc1adb3b7'],
+    }),
+    (name, version, {
+        'checksums': ['9b7990c40343b2a6c37d174522bf6adfed19c46e834fa4b5ae58b3de78973cbe'],
+    }),
+]
+
+moduleclass = 'bio'
