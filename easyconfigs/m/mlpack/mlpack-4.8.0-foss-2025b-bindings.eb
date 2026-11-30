@@ -1,0 +1,46 @@
+easyblock = 'CMakeMake'
+
+name = 'mlpack'
+version = '4.8.0'
+_R_versionsuffix = '-R-4.6.1'
+_Python_versionsuffix = '-Python-3.13.5'
+
+homepage = 'https://www.mlpack.org/'
+description = """mlpack is a fast, header-only C++ machine learning library
+written in C++ and built on the Armadillo linear algebra library, the ensmallen
+numerical optimization library, and the cereal serialization library."""
+
+toolchain = {'name': 'foss', 'version': '2025b'}
+
+source_urls = ['https://github.com/%(name)s/%(name)s/archive/refs/tags/']
+sources = [VERSION_TAR_GZ]
+
+builddependencies = [
+    ('CMake', '3.31.8'),
+    ('Python', '3.13.5'),
+    ('SciPy-bundle', '2025.07'),
+    ('Cython', '3.1.2'),
+    ('ccache', '4.11.3'),
+    ('R', '4.6.1'),
+    ('RcppEnsmallen', '0.3.11.2.1', _R_versionsuffix),
+]
+dependencies = [
+    ('ensmallen', '3.11.2'),
+    ('Cereal', '1.3.2'),
+]
+
+_configsflags = [
+    '-DBUILD_TESTS=ON',
+    '-DTEST_VERBOSE=ON',
+    '-DBUILD_PYTHON_BINDINGS=ON',
+    '-DBUILD_R_BINDINGS=ON'
+]
+
+configopts =  ' '.join(_configsflags)
+
+sanity_check_paths = {
+    'files': ['bin/mlpack_pca', 'include/%(name)s.hpp'],
+    'dirs': ['bin', 'include', 'lib64'],
+}
+
+moduleclass = 'numlib'

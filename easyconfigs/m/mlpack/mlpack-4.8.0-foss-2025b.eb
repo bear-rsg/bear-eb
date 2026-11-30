@@ -17,11 +17,16 @@ builddependencies = [
     ('CMake', '3.31.8'),
 ]
 dependencies = [
-    ('Armadillo', '15.2.6'),
     ('ensmallen', '3.11.2'),
     ('Cereal', '1.3.2'),
 ]
 
+_configsflags = [
+    '-DBUILD_TESTS=ON',
+    '-DTEST_VERBOSE=ON',
+]
+
+configopts =  ' '.join(_configsflags)
 
 sanity_check_paths = {
     'files': ['bin/mlpack_pca', 'include/%(name)s.hpp'],
