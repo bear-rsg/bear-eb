@@ -6,7 +6,7 @@ version = '15.8.0-1'
 versionsuffix = '-R-%(rver)s'
 
 homepage = "https://cran.r-project.org/package=RcppArmadillo"
-description = """"""
+description = """The RcppArmadillo package includes the header files from the Armadillo library;"""
 
 toolchain = {'name': 'gfbf', 'version': '2025b'}
 

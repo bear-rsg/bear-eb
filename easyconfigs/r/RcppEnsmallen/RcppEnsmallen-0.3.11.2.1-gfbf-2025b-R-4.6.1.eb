@@ -6,7 +6,9 @@ version = '0.3.11.2.1'
 versionsuffix = '-R-%(rver)s'
 
 homepage = "https://cran.r-project.org/package=RcppEnsmallen"
-description = """"""
+description = """The RcppEnsmallen package includes the header files from the Ensmallen library
+ and pairs the appropriate header files from 'armadillo' through the 
+ RcppArmadillo package."""
 
 toolchain = {'name': 'gfbf', 'version': '2025b'}
 
