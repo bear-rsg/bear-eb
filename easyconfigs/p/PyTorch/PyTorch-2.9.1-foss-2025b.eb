@@ -98,7 +98,6 @@ patches = [
     'PyTorch-2.9.1_skip-test_optree_graph_break_message.patch',
     'PyTorch-2.9.1_skip-test_zero_redundancy_optimizer-without-gpu.patch',
     'PyTorch-2.9.1_skip-tests-requiring-MKLDNN.patch',
-#    'PyTorch-2.9.1_fix-openreg-test.patch',
 ]
 
 checksums = [
