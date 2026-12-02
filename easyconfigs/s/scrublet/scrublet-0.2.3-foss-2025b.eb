@@ -1,0 +1,32 @@
+easyblock = 'PythonBundle'
+
+name = 'scrublet'
+version = '0.2.3'
+
+homepage = 'https://github.com/swolock/scrublet'
+description = "Single-Cell Remover of Doublets - Python code for identifying doublets in single-cell RNA-seq data"
+
+toolchain = {'name': 'foss', 'version': '2025b'}
+
+dependencies = [
+    ('Python', '3.13.5'),
+    ('SciPy-bundle', '2025.07'),
+    ('scikit-learn', '1.7.1'),
+    ('scikit-image', '0.25.0'),
+    ('matplotlib', '3.10.5'),
+    ('numba', '0.62.0'),
+    ('tqdm', '4.67.1'),
+    ('umap-learn', '0.5.12'),
+]
+
+exts_list = [
+    ('annoy', '1.17.3', {
+        'checksums': ['9cbfebefe0a5f843eba29c6be4c84d601f4f41ad4ded0486f1b88c3b07739c15'],
+    }),
+    (name, version, {
+        'preinstallopts': """sed -i "s/'cython', //g" setup.py && """,
+        'checksums': ['2185f63070290267f82a36e5b4cae8c321f10415d2d0c9f7e5e97b1126bf653a'],
+    }),
+]
+
+moduleclass = 'bio'
