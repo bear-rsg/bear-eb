@@ -35,10 +35,19 @@ _test_cmds_pre = " && ".join([
     "",
 ])
 
+
+local_pretestopts = "mkdir regression && "
+local_pretestopts += "wget -P regression https://raw.githubusercontent.com/microsoft/LightGBM/refs/\
+tags/v%(version)s/examples/regression/regression.test && "
+local_pretestopts += "wget -P regression https://raw.githubusercontent.com/microsoft/LightGBM/refs/\
+tags/v%(version)s/examples/regression/regression.train && "
+local_pretestopts += "mkdir test && cd test && "
+local_pretestopts += "wget https://raw.githubusercontent.com/microsoft/LightGBM/refs/tags/v%(version)s/examples/python-guide/simple_example.py && "
+
 exts_list = [
     ('lightgbm', version, {
         'installopts': '--config-settings=cmake.define.USE_MPI=ON',
-        'pretestopts': "mkdir regression && wget -P regression https://raw.githubusercontent.com/microsoft/LightGBM/refs/tags/v%(version)s/examples/regression/regression.test && wget -P regression https://raw.githubusercontent.com/microsoft/LightGBM/refs/tags/v%(version)s/examples/regression/regression.train && mkdir test && cd test && wget https://raw.githubusercontent.com/microsoft/LightGBM/refs/tags/v%(version)s/examples/python-guide/simple_example.py && ",
+        'pretestopts': local_pretestopts,
         'runtest': 'python',
         'testinstall': True,
         'testopts': 'simple_example.py',
